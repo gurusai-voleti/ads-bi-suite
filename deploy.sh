@@ -571,7 +571,7 @@ copy_folder_to_gcs_config() {
 #   None
 #######################################
 set_gcs_lifecycle() {
-  gsutil lifecycle set /dev/stdin "gs://${GCS_BUCKET}" <<< '{"rule":[{"action":{"type":"Delete"},"condition":{"age":3}}]}'
+  gcloud storage buckets update "gs://${GCS_BUCKET}" --lifecycle-file=/dev/stdin <<< '{"rule":[{"action":{"type":"Delete"},"condition":{"age":3}}]}'
 }
 
 #######################################
